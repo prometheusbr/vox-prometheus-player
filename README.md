@@ -2,7 +2,7 @@
 
 # Client Musics
 
-**Toque suas próprias músicas no Brookhaven RP, direto do GitHub, ouvidas somente por você.**
+**Play your own music in Brookhaven RP, streamed from GitHub and heard only by you.**
 
 ![Lua](https://img.shields.io/badge/Lua-Roblox-7C5CFF?style=for-the-badge&logo=lua&logoColor=white)
 ![Game](https://img.shields.io/badge/Game-Brookhaven_RP-F472B6?style=for-the-badge)
@@ -13,127 +13,110 @@
 
 ---
 
-## O que é
+## Overview
 
-O **Client Musics** é a aba do Brookhaven ID Player que toca músicas **locais**. Diferente dos IDs enviados ao jogo, o áudio é reproduzido apenas no seu cliente: nenhum outro jogador escuta, e não é preciso que o ID seja aprovado ou exista no catálogo da Roblox.
+**Client Musics** is the tab of Brookhaven ID Player that plays **local** music. Unlike IDs sent to the game, the audio runs only on your client: no other player can hear it, and the track does not need to exist in the Roblox audio catalog or pass moderation.
 
-Os arquivos `.mp3` ficam no seu repositório do GitHub. O script baixa cada um uma única vez, salva na pasta do executor e reutiliza nas próximas execuções.
-
----
-
-## Como funciona
-
-```
-GitHub (.mp3)  ->  download único  ->  pasta do executor  ->  getcustomasset  ->  tocando só para você
-```
-
-1. Você escolhe a música na lista e toca em **Play**.
-2. O script baixa o arquivo, caso ainda não esteja salvo.
-3. O áudio é carregado como asset local e tocado com os efeitos escolhidos.
+Tracks are plain `.mp3` files hosted on GitHub. Each one is downloaded once, saved in your executor's workspace folder and reused on later runs.
 
 ---
 
-## Controles
+## How it works
 
-| Controle | Faixa | Descrição |
+```
+GitHub (.mp3)  ->  one-time download  ->  executor workspace  ->  local asset  ->  plays only for you
+```
+
+1. Pick a track from the playlist and tap **Play**.
+2. The file is downloaded if it is not saved yet.
+3. The audio is loaded as a local asset and played with your chosen effects.
+
+---
+
+## Controls
+
+| Control | Range | Description |
 |---|---|---|
-| **Volume** | 0 a 10 | Volume da música |
-| **Pitch** | 0.5x a 2x | Altera o tom sem mudar a música |
-| **Reverb** | ligado / desligado | Efeito de eco, com sensação de salão |
-| **Nightcore** | ligado / desligado | Deixa a música mais rápida e aguda (1.25x) |
-| **Loop** | ligado / desligado | Repete a música atual |
-| **Stop** | botão | Para a reprodução |
+| **Volume** | 0 to 10 | Playback volume |
+| **Pitch** | 0.5x to 2x | Shifts the tone of the track |
+| **Reverb** | on / off | Echo effect with a hall-like feel |
+| **Nightcore** | on / off | Faster and higher-pitched playback (1.25x) |
+| **Loop** | on / off | Repeats the current track |
+| **Stop** | button | Stops playback |
 
-Todos os ajustes valem em tempo real, inclusive com a música tocando. O painel **Now playing** mostra o estado atual: carregando, tocando ou falha ao carregar.
-
----
-
-## Adicionando suas músicas
-
-### 1. Suba o arquivo no GitHub
-
-Envie o `.mp3` para o seu repositório, por exemplo em `musicas/minha_musica.mp3`.
-
-### 2. Copie o link Raw
-
-Abra o arquivo no GitHub e clique em **Raw**. O link deve começar com `raw.githubusercontent.com`.
-
-### 3. Cole na lista do script
-
-No bloco de configuração, no início do arquivo, edite a tabela `CLIENT_MUSICS`:
-
-```lua
-local CLIENT_MUSICS = {
-    { name = "Client Music 1", url = "https://raw.githubusercontent.com/USUARIO/REPO/main/music1.mp3" },
-    { name = "Client Music 2", url = "https://raw.githubusercontent.com/USUARIO/REPO/main/music2.mp3" },
-    { name = "Minha Música",   url = "https://raw.githubusercontent.com/USUARIO/REPO/main/musicas/minha_musica.mp3" },
-}
-```
-
-Cada linha vira um cartão na playlist, na mesma ordem em que aparece na tabela.
-
-> Use sempre o link **Raw**. Links normais do GitHub entregam uma página HTML, não o áudio, e o script recusa o arquivo.
+Every adjustment applies in real time, even while a track is playing. The **Now playing** panel shows the current state: loading, playing or failed to load.
 
 ---
 
-## Requisitos do executor
+## Hosting your tracks
 
-| Função | Para que serve |
+1. Upload your `.mp3` file to a GitHub repository.
+2. Open the file on GitHub and click **Raw**.
+3. Copy the address. It must start with `raw.githubusercontent.com`.
+
+Use the **Raw** link only. A regular GitHub file link returns an HTML page instead of audio, and the player rejects it.
+
+For the best experience, keep files in **MP3** format and at a moderate size. Large files take longer on the first download.
+
+---
+
+## Executor requirements
+
+| Function | Purpose |
 |---|---|
-| `writefile` | Salvar o `.mp3` baixado |
-| `isfile` | Verificar se a música já foi baixada |
-| `getcustomasset` | Transformar o arquivo local em um áudio tocável |
-| `game:HttpGet` | Baixar o arquivo do GitHub |
+| `writefile` | Saves the downloaded `.mp3` |
+| `isfile` | Checks whether a track was already downloaded |
+| `getcustomasset` | Turns the local file into playable audio |
+| `game:HttpGet` | Downloads the file from GitHub |
 
-Se o executor não tiver alguma dessas funções, o script avisa com uma notificação e a aba não toca músicas.
-
----
-
-## Dicas
-
-- Prefira arquivos **MP3** de tamanho moderado. Arquivos muito grandes demoram mais no primeiro download.
-- Combine com a opção **Mute GameSounds**, na aba Settings, para ouvir somente a sua música.
-- **Nightcore** e **Pitch** funcionam juntos: o Nightcore acelera a faixa e o Pitch ajusta o tom por cima.
-- O primeiro Play de cada música é mais lento por causa do download. Os seguintes são imediatos.
+If your executor is missing any of these, the script shows a notification and the tab cannot play tracks.
 
 ---
 
-## Problemas comuns
+## Tips
+
+- Pair it with **Mute GameSounds** in the Settings tab to hear only your own music.
+- **Nightcore** and **Pitch** stack: Nightcore speeds the track up and Pitch adjusts the tone on top of it.
+- The first Play of each track is slower because of the download. Later plays start instantly.
+
+---
+
+## Troubleshooting
 
 <details>
-<summary><b>Aparece "the link is not an audio file"</b></summary>
+<summary><b>"the link is not an audio file"</b></summary>
 
-O link não aponta para um áudio real. Confirme que é o link **Raw** e que o arquivo é um MP3 válido.
+The link does not point to a real audio file. Make sure it is the **Raw** link and that the file is a valid MP3.
 </details>
 
 <details>
-<summary><b>Aparece "executor without getcustomasset / writefile"</b></summary>
+<summary><b>"executor without getcustomasset / writefile"</b></summary>
 
-O seu executor não suporta as funções necessárias para tocar arquivos locais. Troque de executor para usar o Client Musics.
+Your executor does not support the functions needed to play local files. Switch to an executor that supports them to use Client Musics.
 </details>
 
 <details>
-<summary><b>A música não muda depois que eu troco o arquivo no GitHub</b></summary>
+<summary><b>The track did not change after I replaced the file on GitHub</b></summary>
 
-O arquivo antigo continua salvo na pasta do executor. Renomeie o arquivo no GitHub (e atualize o link) ou apague o arquivo `BKPlayer_...mp3` correspondente na pasta de trabalho do executor.
+The old file is still cached in your executor's workspace folder. Delete the matching cached `.mp3` file there, or host the updated track under a new file name.
 </details>
 
 <details>
-<summary><b>O áudio toca baixo</b></summary>
+<summary><b>The audio is too quiet</b></summary>
 
-O volume vai até 10. Aumente o controle **Volume** e confira se o **Mute GameSounds** não está interferindo no volume do seu aparelho.
+Volume goes up to 10. Raise the **Volume** slider and check that your device volume is not muted.
 </details>
 
 ---
 
-## Aviso
+## Disclaimer
 
-Este projeto é **não oficial** e não tem ligação com a Roblox Corporation nem com os criadores do Brookhaven RP. Scripts de terceiros podem violar os Termos de Uso da Roblox. Use por sua conta e risco.
+This project is **unofficial** and is not affiliated with Roblox Corporation or the creators of Brookhaven RP. Third-party scripts may violate the Roblox Terms of Use. Use at your own risk.
 
 ---
 
 <div align="center">
 
-Feito por **Web_Julio9**
+Made by **Web_Julio9**
 
 </div>
