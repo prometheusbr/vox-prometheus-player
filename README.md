@@ -3,12 +3,6 @@
 # Client Musics
 
 **Play your own music in Brookhaven RP, streamed from GitHub and heard only by you.**
-
-![Lua](https://img.shields.io/badge/Lua-Roblox-7C5CFF?style=for-the-badge&logo=lua&logoColor=white)
-![Game](https://img.shields.io/badge/Game-Brookhaven_RP-F472B6?style=for-the-badge)
-![Audio](https://img.shields.io/badge/Audio-MP3-40CE8E?style=for-the-badge)
-![Mobile](https://img.shields.io/badge/Mobile-friendly-F7BE55?style=for-the-badge)
-
 </div>
 
 ---
@@ -45,18 +39,6 @@ GitHub (.mp3)  ->  one-time download  ->  executor workspace  ->  local asset  -
 | **Stop** | button | Stops playback |
 
 Every adjustment applies in real time, even while a track is playing. The **Now playing** panel shows the current state: loading, playing or failed to load.
-
----
-
-## Hosting your tracks
-
-1. Upload your `.mp3` file to a GitHub repository.
-2. Open the file on GitHub and click **Raw**.
-3. Copy the address. It must start with `raw.githubusercontent.com`.
-
-Use the **Raw** link only. A regular GitHub file link returns an HTML page instead of audio, and the player rejects it.
-
-For the best experience, keep files in **MP3** format and at a moderate size. Large files take longer on the first download.
 
 ---
 
